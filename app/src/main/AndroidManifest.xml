@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <application
+        android:allowBackup="false"
+        android:label="答案之书"
+        android:supportsRtl="false"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar">
+
+        <meta-data android:name="hw_eink.app.refresh.mode" android:value="13" />
+
+        <!-- 主页面：写字 → 提问 → 显现答案 -->
+        <activity
+            android:name="com.oracle.answerbook.MainActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|density"
+            android:exported="true"
+            android:screenOrientation="landscape">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name="com.oracle.answerbook.HistoryActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|density"
+            android:exported="false"
+            android:screenOrientation="landscape" />
+
+        <activity
+            android:name="com.oracle.answerbook.SettingsActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|density"
+            android:exported="false"
+            android:screenOrientation="landscape"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- 设备诊断页：手写或刷新出问题时用来查底层墨屏 API 状态 -->
+        <activity
+            android:name="com.oracle.probe.ProbeActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|density"
+            android:exported="false"
+            android:screenOrientation="landscape" />
+    </application>
+
+</manifest>
