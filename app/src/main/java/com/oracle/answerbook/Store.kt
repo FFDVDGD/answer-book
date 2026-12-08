@@ -11,24 +11,24 @@ import java.io.FileOutputStream
 enum class AppTheme { LIGHT, DARK }
 
 /**
- * 全局设置。
+ * 全局设置。不可变 —— 改设置走 `copy` + [Store.saveSettings]，
+ * 任何页面都不能就地改动别的页面正在用的那份。
  *
  * [unifiedModel] 为 true 时转写和回答用同一个模型（必须是支持图片输入的），
  * 为 false 时分别用 [visionModel] 和 [answerModel]。
  */
 data class Settings(
-    var baseUrl: String = DEFAULT_BASE_URL,
-    var apiKey: String = "",
-    var unifiedModel: Boolean = true,
-    var unifiedModelName: String = "",
-    var visionModel: String = "",
-    var answerModel: String = "",
-    var theme: AppTheme = AppTheme.LIGHT,
-    var font: FontChoice = FontChoice.KAI,
-    var prediction: Float = 0.6f,
-    var stylusOnly: Boolean = true,
-    var hardwareInk: Boolean = true,
-    var timeoutSeconds: Int = 90
+    val baseUrl: String = DEFAULT_BASE_URL,
+    val apiKey: String = "",
+    val unifiedModel: Boolean = true,
+    val unifiedModelName: String = "",
+    val visionModel: String = "",
+    val answerModel: String = "",
+    val theme: AppTheme = AppTheme.LIGHT,
+    val prediction: Float = 0.6f,
+    val stylusOnly: Boolean = true,
+    val hardwareInk: Boolean = true,
+    val timeoutSeconds: Int = 90
 ) {
     /** 转写用的模型名 */
     val transcribeModel: String
@@ -46,7 +46,7 @@ data class Settings(
     }
 }
 
-/** 一条问答记录。历史里可以离线重放渐显动画。 */
+/** 一条问答记录,含手写缩略图,供历史离线展示。 */
 data class HistoryEntry(
     val id: Long,
     val createdAt: Long,
@@ -84,7 +84,6 @@ object Store {
         visionModel = prefs.getString("visionModel", "") ?: "",
         answerModel = prefs.getString("answerModel", "") ?: "",
         theme = if (prefs.getString("theme", "LIGHT") == "DARK") AppTheme.DARK else AppTheme.LIGHT,
-        font = FontChoice.from(prefs.getString("font", null)),
         prediction = prefs.getFloat("prediction", 0.6f),
         stylusOnly = prefs.getBoolean("stylusOnly", true),
         hardwareInk = prefs.getBoolean("hardwareInk", true),
@@ -101,7 +100,6 @@ object Store {
             .putString("visionModel", s.visionModel)
             .putString("answerModel", s.answerModel)
             .putString("theme", s.theme.name)
-            .putString("font", s.font.name)
             .putFloat("prediction", s.prediction)
             .putBoolean("stylusOnly", s.stylusOnly)
             .putBoolean("hardwareInk", s.hardwareInk)

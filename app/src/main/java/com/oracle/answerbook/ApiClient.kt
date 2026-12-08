@@ -22,13 +22,15 @@ object ApiClient {
 
     private const val TAG = "ApiClient"
 
+    /**
+     * 错误只携带技术事实。给用户看的说法和引导在 [Messages]。
+     */
     sealed class ApiError(message: String) : Exception(message) {
-        class NotConfigured : ApiError("还没配置 API 地址和模型，去设置页填一下")
-        class Network(detail: String) : ApiError("网络请求失败：$detail")
-        class Http(val code: Int, val body: String) :
-            ApiError("服务返回 $code：${body.take(300)}")
-        class Empty : ApiError("模型没有返回内容")
-        class NoContent(detail: String) : ApiError(detail)
+        class NotConfigured : ApiError("API 未配置（地址或模型名为空）")
+        class Network(val detail: String) : ApiError("网络请求失败：$detail")
+        class Http(val code: Int, val body: String) : ApiError("HTTP $code")
+        class Empty : ApiError("响应没有正文")
+        class ThinkingOnly : ApiError("content 为空，只有 reasoning_content（思考模式未关闭）")
     }
 
     // ---------------- 转写 ----------------
@@ -237,11 +239,7 @@ object ApiClient {
             val reasoning = msg.optString("reasoning_content")
             if (reasoning.isNotBlank()) {
                 Log.w(TAG, "content 为空、但有 reasoning_content：${reasoning.take(200)}")
-                throw ApiError.NoContent(
-                    "模型只返回了思考过程，没有正文。\n\n" +
-                        "这通常是模型默认开启「思考模式」，把输出额度全用在推理上了。" +
-                        "换一个不开思考的模型，或者把 API 地址填成服务商支持关闭思考的端点。"
-                )
+                throw ApiError.ThinkingOnly()
             }
             Log.w(TAG, "响应里没有正文：${raw.take(300)}")
             throw ApiError.Empty()

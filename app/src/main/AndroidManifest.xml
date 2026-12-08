@@ -5,19 +5,20 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
     <application
+        android:name="com.oracle.answerbook.App"
         android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
         android:label="答案之书"
         android:supportsRtl="false"
         android:theme="@android:style/Theme.Material.Light.NoActionBar">
 
         <meta-data android:name="hw_eink.app.refresh.mode" android:value="13" />
 
-        <!-- 主页面：写字 → 提问 → 显现答案 -->
         <activity
-            android:name="com.oracle.answerbook.MainActivity"
+            android:name="com.oracle.answerbook.ui.MainActivity"
             android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|density"
             android:exported="true"
-            android:screenOrientation="landscape">
+            android:screenOrientation="sensorLandscape">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -25,19 +26,18 @@
         </activity>
 
         <activity
-            android:name="com.oracle.answerbook.HistoryActivity"
+            android:name="com.oracle.answerbook.ui.HistoryActivity"
             android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|density"
             android:exported="false"
-            android:screenOrientation="landscape" />
+            android:screenOrientation="sensorLandscape" />
 
         <activity
-            android:name="com.oracle.answerbook.SettingsActivity"
+            android:name="com.oracle.answerbook.ui.SettingsActivity"
             android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|density"
             android:exported="false"
-            android:screenOrientation="landscape"
-            android:windowSoftInputMode="adjustResize" />
+            android:screenOrientation="sensorLandscape" />
 
-        <!-- 设备诊断页：手写或刷新出问题时用来查底层墨屏 API 状态 -->
+        <!-- 设备诊断页：adb shell am start -n com.oracle.probe/com.oracle.probe.ProbeActivity -->
         <activity
             android:name="com.oracle.probe.ProbeActivity"
             android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|density"
